@@ -8,7 +8,7 @@ app="$stage/VoiceType.app"
 mkdir -p "$app/Contents/MacOS"
 cp -X Info.plist "$app/Contents/Info.plist"
 xcrun swiftc -target "$(uname -m)-apple-macos13.0" -O -file-prefix-map "$PWD=." \
-    main.swift AudioStream.swift Delivery.swift DoubaoASR.swift Onboarding.swift \
+    main.swift CaptionOverlay.swift AudioStream.swift Delivery.swift DoubaoASR.swift Onboarding.swift \
     -o "$app/Contents/MacOS/VoiceType"
 # Ad-hoc only. No account, private signing certificate or speech credential is needed.
 codesign --force --sign - --timestamp=none "$app"
